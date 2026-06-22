@@ -8,3 +8,5 @@ image/
 /assets/
 playwright-report/
 test-results/
+
+.vercel
