@@ -16,6 +16,33 @@ const programs = [
   { number: "03", title: "Donna & Gare", note: "Preparazione specifica", items: ["Focus glutei e gambe", "Ricomposizione corporea", "Preparazione bikini e fitness"], featured: false },
 ];
 
+const results = [
+  {
+    src: "/assets/result-back.jpg",
+    alt: "Trasformazione prima e dopo di schiena, spalle e braccia",
+    number: "01",
+    title: "Forza & definizione",
+    note: "Percorso di ricomposizione",
+    className: "result-card--wide",
+  },
+  {
+    src: "/assets/result-side.jpg",
+    alt: "Trasformazione prima e dopo della composizione corporea",
+    number: "02",
+    title: "Ricomposizione",
+    note: "Percorso donna",
+    className: "result-card--square",
+  },
+  {
+    src: "/assets/result-stage.webp",
+    alt: "Luca con un'atleta premiata con medaglia e trofei dopo una gara",
+    number: "03",
+    title: "Preparazione gara",
+    note: "Il lavoro portato sul palco",
+    className: "result-card--portrait",
+  },
+];
+
 function ArrowIcon() {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M7 4h9v9" /></svg>;
 }
@@ -78,11 +105,20 @@ export default function Home() {
         <div className="result-content"><div className="section-index">03 / IL COACH</div><p className="kicker"><span /> Più di un personal trainer</p><h2>Il risultato<br />non si aspetta.<br /><em>Si costruisce.</em></h2><p>Da oltre 15 anni Luca unisce esperienza sul campo, personal training ed educazione alimentare in un metodo concreto: capire il punto di partenza, definire la strategia, seguire l’evoluzione.</p><div className="credentials"><span>15+ anni</span><span>Master PT</span><span>Educatore alimentare</span><span>Milano & Monza</span></div></div>
       </section>
 
-      <section className="proof section-shell">
-        <div className="proof-title"><div className="section-index">04 / RISULTATI</div><h2>Non una scheda.<br /><em>Un percorso.</em></h2></div>
-        <div className="quote"><span>“</span><blockquote>Finalmente ho smesso di improvvisare. Ogni passo aveva una direzione chiara.</blockquote><p>— Cliente coaching · Milano</p></div>
-        <div className="quote"><span>“</span><blockquote>Il supporto costante è ciò che mi ha fatto restare disciplinata.</blockquote><p>— Cliente coaching · Monza</p></div>
-        {/* TODO: sostituire con testimonianze reali del cliente */}
+      <section className="client-results section-shell" id="risultati">
+        <div className="results-heading">
+          <div><div className="section-index">04 / RISULTATI REALI</div><h2>Il metodo<br /><em>lascia il segno.</em></h2></div>
+          <div className="results-intro"><p>Corpi diversi. Obiettivi diversi. Una direzione precisa: costruire un risultato visibile e sostenibile.</p><a className="text-link" href="#candidatura">Costruisci il tuo percorso <span>↘</span></a></div>
+        </div>
+        <div className="results-grid">
+          {results.map((result) => (
+            <figure className={`result-card ${result.className}`} key={result.src}>
+              <div className="result-card__image"><Image src={result.src} alt={result.alt} fill sizes="(max-width: 767px) 100vw, 42vw" /></div>
+              <figcaption><span>{result.number}</span><div><strong>{result.title}</strong><small>{result.note}</small></div></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="results-disclaimer">I risultati sono individuali e dipendono dal punto di partenza, dalla costanza e dall’aderenza al percorso.</p>
       </section>
 
       <section className="faq-section section-shell" id="faq"><div className="faq-heading"><div className="section-index">05 / FAQ</div><h2>Prima di<br /><em>iniziare.</em></h2><p>Le risposte essenziali, senza giri di parole.</p></div><Faq /></section>
@@ -92,7 +128,7 @@ export default function Home() {
         <ApplicationForm />
       </section>
 
-      <footer><a className="brand footer-brand" href="#top"><Image src="/assets/logo.png" alt="Luca Personal Trainer Milano" width={150} height={86} /></a><p>Milano · Monza · Online</p><div><a href="#metodo">Metodo</a><a href="#percorsi">Percorsi</a><a href="#faq">FAQ</a><a href="https://wa.me/39NUMERODAINSTALLARE">WhatsApp</a></div><small>© 2026 Luca Personal Trainer Milano</small></footer>
+      <footer><a className="brand footer-brand" href="#top"><Image src="/assets/logo.png" alt="Luca Personal Trainer Milano" width={150} height={86} /></a><p>Milano · Monza · Online</p><div><a href="#metodo">Metodo</a><a href="#percorsi">Percorsi</a><a href="#risultati">Risultati</a><a href="#faq">FAQ</a><a href="https://wa.me/39NUMERODAINSTALLARE">WhatsApp</a></div><small>© 2026 Luca Personal Trainer Milano</small></footer>
 
       {/* TODO: sostituire NUMERODAINSTALLARE con il numero reale del cliente */}
       <a className="whatsapp" href="https://wa.me/39NUMERODAINSTALLARE?text=Ciao%20Luca%2C%20vorrei%20informazioni%20sul%20percorso%20di%20coaching." aria-label="Contatta Luca su WhatsApp"><span>WA</span></a>

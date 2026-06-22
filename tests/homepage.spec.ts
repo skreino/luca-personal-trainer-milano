@@ -13,6 +13,9 @@ test.describe("Homepage @smoke", () => {
     await expect(page.getByRole("heading", { name: /Un obiettivo/i })).toBeVisible();
     await expect(page.getByText("Coaching Online", { exact: true })).toBeVisible();
     await expect(page.getByText("Personal Training", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Il metodo lascia il segno/i })).toBeVisible();
+    await expect(page.getByRole("img", { name: /Trasformazione prima e dopo/i })).toHaveCount(2);
+    await expect(page.getByRole("img", { name: /atleta premiata/i })).toBeVisible();
     expect(consoleErrors).toEqual([]);
   });
 

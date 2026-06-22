@@ -6,6 +6,7 @@ import Image from "next/image";
 const links = [
   ["Metodo", "#metodo"],
   ["Percorsi", "#percorsi"],
+  ["Risultati", "#risultati"],
   ["Luca", "#luca"],
   ["FAQ", "#faq"],
 ];
